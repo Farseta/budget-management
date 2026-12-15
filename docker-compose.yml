@@ -26,7 +26,7 @@ services:
     # PHP container akan menunggu MySQL dan Redis ready sebelum start
     depends_on:
       - mysql
-      - redis
+    #  - redis
 
   # Nginx Service - web server dan reverse proxy
   nginx:
@@ -38,7 +38,8 @@ services:
     # Port mapping - map port 8080 di host ke port 80 di container
     # Ini memungkinkan kita akses aplikasi via http://localhost:8080
     ports:
-      - "8080:80"
+    #  - "8080:80"
+      - "80:80"
 
     volumes:
       # Mount source code agar Nginx bisa serve static files
@@ -63,14 +64,14 @@ services:
     # Environment variables untuk konfigurasi MySQL
     # Ini akan digunakan untuk setup database saat pertama kali container dibuat
     environment:
-      MYSQL_DATABASE: laravel_db
-      MYSQL_ROOT_PASSWORD: root_password
-      MYSQL_USER: laravel_user
-      MYSQL_PASSWORD: laravel_password
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
 
     # Port mapping untuk akses database dari host (opsional)
-    ports:
-      - "3306:3306"
+    #ports:
+    #  - "3306:3306"
 
     # Volume untuk persistence data
     # Tanpa ini, data akan hilang ketika container dihapus
@@ -85,25 +86,25 @@ services:
     command: --default-authentication-plugin=mysql_native_password
 
   # Redis Service - untuk caching dan session storage
-  redis:
+  # redis:
     # Redis 7 dengan Alpine Linux untuk ukuran yang minimal
-    image: redis:7-alpine
-    container_name: laravel_redis
-    restart: unless-stopped
+    # image: redis:7-alpine
+    # container_name: laravel_redis
+    # restart: unless-stopped
 
-    ports:
-      - "6379:6379"
+    # ports:
+      # - "6379:6379"
 
     # Volume untuk persistence Redis data
-    volumes:
-      - redis_data:/data
+    # volumes:
+      # - redis_data:/data
 
-    networks:
-      - laravel_network
+    # networks:
+      # - laravel_network
 
     # Command untuk enable AOF (Append Only File) persistence
     # Ini memastikan data Redis tidak hilang saat restart
-    command: redis-server --appendonly yes
+    # command: redis-server --appendonly yes
 
 # Networks definition
 # Bridge network memungkinkan containers berkomunikasi menggunakan nama service
@@ -116,5 +117,5 @@ networks:
 volumes:
   mysql_data:
     driver: local
-  redis_data:
-    driver: local
+  # redis_data:
+    # driver: local

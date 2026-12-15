@@ -75,7 +75,7 @@
                                 @enderror
                             </div>
 
-                            <button type="submit" class="btn btn-primary">Simpan Perubahan Profil</button>
+                            <button type="submit" class="btn btn-custom-primary">Simpan Perubahan Profil</button>
                         </form>
                     </div>
                 </div>
@@ -114,7 +114,7 @@
                                     name="password_confirmation" required>
                             </div>
 
-                            <button type="submit" class="btn btn-outline-primary">Perbarui Kata Sandi</button>
+                            <button type="submit" class="btn btn-custom-outline-primary">Perbarui Kata Sandi</button>
                         </form>
                     </div>
                 </div>
@@ -141,7 +141,7 @@
                                                 <div class="d-flex justify-content-between align-items-center mt-1">
                                                     <code class="fs-6 fw-bold text-primary"
                                                         id="parentCode">{{ $user->family->parent_invite_code }}</code>
-                                                    <button type="button" class="btn btn-sm btn-outline-secondary"
+                                                    <button type="button" class="btn btn-sm btn-custom btn-custom-outline-secondary"
                                                         onclick="copyInviteCode('parentCode', this)">Salin</button>
                                                 </div>
                                             </div>
@@ -152,7 +152,7 @@
                                                 <div class="d-flex justify-content-between align-items-center mt-1">
                                                     <code class="fs-6 fw-bold text-dark"
                                                         id="childCode">{{ $user->family->child_invite_code }}</code>
-                                                    <button type="button" class="btn btn-sm btn-outline-secondary"
+                                                    <button type="button" class="btn btn-sm btn-custom btn-custom-outline-secondary"
                                                         onclick="copyInviteCode('childCode', this)">Salin</button>
                                                 </div>
                                             </div>
@@ -198,7 +198,7 @@
                             <form action="{{ route('family.leave') }}" method="POST" class="mb-3"
                                 onsubmit="return confirm('{{ $leaveConfirmMsg }}')">
                                 @csrf
-                                <button type="submit" class="btn btn-outline-danger w-100">
+                                <button type="submit" class="btn btn-custom btn-custom-outline-danger w-100">
                                     Keluar dari Keluarga (Leave Family)
                                 </button>
                             </form>
@@ -219,7 +219,7 @@
                                             <input type="text" name="confirm_disband"
                                                 class="form-control @error('confirm_disband') is-invalid @enderror"
                                                 placeholder="Ketik BUBARKAN" required>
-                                            <button type="submit" class="btn btn-danger">Bubarkan & Reset</button>
+                                            <button type="submit" class="btn btn-custom btn-custom-danger">Bubarkan & Reset</button>
                                         </div>
                                         @error('confirm_disband')
                                             <div class="text-danger small mt-1">{{ $message }}</div>

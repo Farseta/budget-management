@@ -85,13 +85,13 @@
                                 </div>
 
                                 <div class="col-md-6 d-none" id="to-account-wrapper">
-                                    <label for="to_account_id" class="form-label">Akun Tujuan Transfer</label>
-                                    <select name="to_account_id" id="to_account_id"
-                                        class="form-select @error('to_account_id') is-invalid @enderror">
-                                        <option value="" disabled {{ old('to_account_id') ? '' : 'selected' }} hidden>-- Pilih Akun Tujuan --</option>
+                                    <label for="destination_account_id" class="form-label">Akun Tujuan Transfer</label>
+                                    <select name="destination_account_id" id="destination_account_id"
+                                        class="form-select @error('destination_account_id') is-invalid @enderror">
+                                        <option value="" disabled {{ old('destination_account_id') ? '' : 'selected' }} hidden>-- Pilih Akun Tujuan --</option>
                                         @foreach ($accounts as $account)
                                             <option value="{{ $account->id }}"
-                                                {{ old('to_account_id') == $account->id ? 'selected' : '' }}>
+                                                {{ old('destination_account_id') == $account->id ? 'selected' : '' }}>
                                                 {{ $account->name }} (Rp
                                                 {{ number_format($account->balance, 0, ',', '.') }})
                                             </option>

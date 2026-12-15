@@ -141,7 +141,8 @@
                                                 <div class="d-flex justify-content-between align-items-center mt-1">
                                                     <code class="fs-6 fw-bold text-primary"
                                                         id="parentCode">{{ $user->family->parent_invite_code }}</code>
-                                                    <button type="button" class="btn btn-sm btn-custom btn-custom-outline-secondary"
+                                                    <button type="button"
+                                                        class="btn btn-sm btn-custom btn-custom-outline-secondary"
                                                         onclick="copyInviteCode('parentCode', this)">Salin</button>
                                                 </div>
                                             </div>
@@ -152,7 +153,8 @@
                                                 <div class="d-flex justify-content-between align-items-center mt-1">
                                                     <code class="fs-6 fw-bold text-dark"
                                                         id="childCode">{{ $user->family->child_invite_code }}</code>
-                                                    <button type="button" class="btn btn-sm btn-custom btn-custom-outline-secondary"
+                                                    <button type="button"
+                                                        class="btn btn-sm btn-custom btn-custom-outline-secondary"
                                                         onclick="copyInviteCode('childCode', this)">Salin</button>
                                                 </div>
                                             </div>
@@ -165,21 +167,28 @@
                             <h6 class="fw-bold mb-2">Anggota Keluarga ({{ $familyMembers->count() }})</h6>
                             <ul class="list-group mb-4">
                                 @foreach ($familyMembers as $member)
-                                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        <div class="d-flex align-items-center">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                                        <div class="d-flex align-items-center flex-grow-1 overflow-hidden"
+                                            style="min-width: 0;">
                                             <img src="{{ $member->avatar ? asset($member->avatar) : 'https://ui-avatars.com/api/?name=' . urlencode($member->name) . '&background=6c757d&color=fff&size=64' }}"
-                                                alt="{{ $member->name }}" class="rounded-circle me-2 border"
+                                                alt="{{ $member->name }}"
+                                                class="rounded-circle me-2 border flex-shrink-0"
                                                 style="width: 36px; height: 36px; object-fit: cover;">
-                                            <div>
-                                                <span class="fw-semibold">{{ $member->name }}</span>
-                                                @if ($member->id === $user->id)
-                                                    <small class="text-muted">(Anda)</small>
-                                                @endif
-                                                <small class="d-block text-muted">{{ $member->email }}</small>
+                                            <div class="overflow-hidden" style="min-width: 0;">
+                                                <div class="text-truncate">
+                                                    <span class="fw-semibold">{{ $member->name }}</span>
+                                                    @if ($member->id === $user->id)
+                                                        <small class="text-muted">(Anda)</small>
+                                                    @endif
+                                                </div>
+                                                <small class="d-block text-muted text-truncate"
+                                                    title="{{ $member->email }}">
+                                                    {{ $member->email }}
+                                                </small>
                                             </div>
                                         </div>
                                         <span
-                                            class="badge {{ $member->role === 'parent' ? 'bg-primary' : 'bg-info text-dark' }} text-uppercase">
+                                            class="badge {{ $member->role === 'parent' ? 'bg-primary' : 'bg-info text-dark' }} text-uppercase flex-shrink-0">
                                             {{ $member->role }}
                                         </span>
                                     </li>
@@ -219,7 +228,8 @@
                                             <input type="text" name="confirm_disband"
                                                 class="form-control @error('confirm_disband') is-invalid @enderror"
                                                 placeholder="Ketik BUBARKAN" required>
-                                            <button type="submit" class="btn btn-custom btn-custom-danger">Bubarkan & Reset</button>
+                                            <button type="submit" class="btn btn-custom btn-custom-danger">Bubarkan &
+                                                Reset</button>
                                         </div>
                                         @error('confirm_disband')
                                             <div class="text-danger small mt-1">{{ $message }}</div>

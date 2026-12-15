@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reset Password - Spark Admin</title>
+    <title>Reset Password - Spark Family Finance</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.ico') }}">
@@ -26,7 +26,7 @@
             <!-- Brand Identity -->
             <a href="{{ url('/') }}" class="login-brand text-decoration-none">
                 <i class="bi bi-asterisk"></i>
-                <span>Spark Admin</span>
+                <span>Spark Family Finance</span>
             </a>
 
             <p class="login-subtitle">Create a new password for your account</p>

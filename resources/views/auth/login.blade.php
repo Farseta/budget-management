@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Screen - Spark Admin Premium Bootstrap 5 Admin Dashboard Template</title>
+    <title>Login Screen - Spark Family Finance</title>
 
     <!-- SEO Optimization -->
-    <meta name="description" content="Login Screen - Spark Admin Premium Bootstrap 5 Admin Dashboard Template">
-    <meta name="author" content="Spark Admin Team">
+    <meta name="description" content="Login Screen - Spark Family Finance">
+    <meta name="author" content="Spark Family Finance Team">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.ico') }}">
@@ -37,7 +37,7 @@
             <!-- Brand Identity -->
             <a href="{{ url('/') }}" class="login-brand text-decoration-none">
                 <i class="bi bi-asterisk"></i>
-                <span>Spark Admin</span>
+                <span>Spark Family Finance</span>
             </a>
 
             <p class="login-subtitle">Please sign in to access your dashboard</p>

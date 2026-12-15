@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blank Page - Spark Admin Premium Bootstrap 5 Admin Dashboard Template</title>
+    <title>@yield('title')</title>
 
     <!-- SEO Optimization -->
-    <meta name="description" content="Blank Page - Spark Admin Premium Bootstrap 5 Admin Dashboard Template">
-    <meta name="author" content="Spark Admin Team">
+    <meta name="description" content="@yield('subtitle')">
+    <meta name="author" content="Spark Family Finance Team">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.ico') }}">
@@ -33,9 +33,9 @@
          ========================================== -->
     <div class="sidebar-wrapper" id="sidebar">
         <!-- Brand Logo / Identity -->
-        <a href="index.html" class="sidebar-brand">
+        <a href="{{route('dashboard.index')}}" class="sidebar-brand">
             <i class="bi bi-asterisk"></i>
-            <span>Spark Admin</span>
+            <span>Spark Family Finance</span>
         </a>
 
         <!-- Navigation Menu -->
@@ -52,14 +52,7 @@
                             <span>Dashboard</span>
                         </a>
                     </li>
-                    {{-- <li class="sidebar-menu-item">
-                        <a href="{{ route('family.index') }}"
-                            class="sidebar-menu-link {{ request()->is('family') ? 'active' : '' }}" id="menu-Family"
-                            title="Family">
-                            <i class="bi bi-people-fill"></i>
-                            <span>Family</span>
-                        </a>
-                    </li> --}}
+                   
                     <li class="sidebar-menu-item">
                         <a href="{{ route('bank-accounts.index') }}"
                             class="sidebar-menu-link {{ request()->is('bank-accounts') ? 'active' : '' }}"
@@ -175,11 +168,7 @@
 
             <!-- Mid navbar: search pill -->
             <div class="navbar-search-wrapper">
-                {{-- <input type="text" class="navbar-search-input" placeholder="Search anything in Spark..."
-                    id="main-search">
-                <button class="navbar-search-btn" aria-label="Search">
-                    <i class="bi bi-search"></i>
-                </button> --}}
+                
             </div>
 
             <!-- Right actions -->
@@ -234,13 +223,7 @@
                 <h1 class="page-title">@yield('title')</h1>
                 <p class="page-subtitle">@yield('subtitle')</p>
             </div>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0">
-                    <li class="breadcrumb-item"><a href="index.html"
-                            class="text-decoration-none text-muted-green">Home</a></li>
-                    <li class="breadcrumb-item active text-main" aria-current="page">@yield('title')</li>
-                </ol>
-            </nav>
+            
         </div>
         <!-- END: Page Header Banner -->
 
@@ -255,22 +238,15 @@
         <footer class="footer-custom">
             <div class="footer-left">
                 <span class="footer-logo">
-                    <i class="bi bi-asterisk"></i> Spark Admin
+                    <i class="bi bi-asterisk"></i> Spark Family Finance
                 </span>
                 <span class="footer-separator">|</span>
                 <span class="footer-copy">&copy; 2026 Made with <i
                         class="bi bi-heart-fill text-danger footer-heart"></i> by<a
-                        href="https://sparkadminpro.gumroad.com/" target="_blank">Spark Admin</a>• Distributed by <a
+                        href="https://sparkadminpro.gumroad.com/" target="_blank">Spark Family Finance</a>• Distributed by <a
                         href="https://www.themewagon.com/" target="_blank">ThemeWagon</a> </span>
             </div>
-            <div class="footer-right">
-                <ul class="footer-links">
-                    <li><a href="#" class="footer-link">Overview</a></li>
-                    <li><a href="#" class="footer-link">Statistics</a></li>
-                    <li><a href="#" class="footer-link">Help & Documentation</a></li>
-                    <li><a href="#" class="footer-link">Status <span class="status-dot"></span></a></li>
-                </ul>
-            </div>
+            
         </footer>
         <!-- END: Footer Component -->
 
